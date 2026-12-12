@@ -1,42 +1,26 @@
 # Признаки, обучение и прогноз лучшего ансамбля.
 from pathlib import Path
-
 from functools import lru_cache
-
 import gc
-
 import json
-
 import re
-
 import time
-
 import numpy as np
-
 import pandas as pd
-
 import scipy.sparse as sp
-
 from sklearn.feature_extraction.text import TfidfVectorizer
-
 from sklearn.feature_extraction import FeatureHasher
-
 from sklearn.linear_model import LogisticRegression
-
 from threadpoolctl import threadpool_limits
 
 SEED = 2026
-
 THREADS = 5
 
 import os
 
 ROOT = Path(__file__).resolve().parent
-
 DATA = Path(os.environ.get('AVITO_DATA', ROOT/'data')).resolve()
-
 CACHE = ROOT/'work/component_b'
-
 CACHE.mkdir(parents=True, exist_ok=True)
 
 NUMERIC = ['pctr', 'price', 'item_age_days', 'category', 'location_id',
