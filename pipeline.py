@@ -437,23 +437,14 @@ def main():
 
 # Обучение второго компонента.
 from pathlib import Path
-
 import gc
-
 import json
-
 import sys
-
 import time
-
 import lightgbm as lgb
-
 import numpy as np
-
 import pandas as pd
-
 import pyarrow.parquet as pq
-
 from catboost import CatBoostRanker, Pool
 
 ART = CACHE/'models'
